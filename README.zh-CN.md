@@ -12,21 +12,21 @@
 
 [官网](https://tyrant-yun.github.io/AskSolver/) · [Windows 下载](https://github.com/tyRant-yun/AskSolver/releases/latest) · [求解引擎](https://github.com/tyRant-yun/AskSolver-Core) · [讨论区](https://github.com/tyRant-yun/AskSolver/discussions)
 
-## 工程笔记
+## [工程笔记](https://tyrant-yun.github.io/zh/)
 
-### 多个编程会话如何协作
+### [多个编程会话如何协作](https://tyrant-yun.github.io/zh/notes/worktrees/)
 
 开发 AskSolver 的 Agent Harness 时，工作分成五部分，分别处理数据、运行流程、性能、界面和独立验收。各会话使用独立的 Git 工作树，动手前先约定[共享接口和文件分工](https://github.com/tyRant-yun/AskSolver/blob/15713cc4c1171ed819dbb411adf079a63bcee3ba/docs/design/agent-harness-contract-v1.md)。
 
 长任务的[交接](https://github.com/tyRant-yun/AskSolver/blob/15713cc4c1171ed819dbb411adf079a63bcee3ba/AGENTS.md)需要保留判断依据。以一次 [CUDA 性能排查](https://github.com/tyRant-yun/AskSolver/blob/15713cc4c1171ed819dbb411adf079a63bcee3ba/docs/task-packs/solver-cuda-recheck-2026-12-10.md)为例，冷启动测试总耗时约 1.27 秒，其中 GPU 的 50 轮迭代只占 59.5 毫秒。实验记录保留了测试输入、质量标准和分项计时，下一轮开发可以先复现实验，再定位初始化和数据准备的开销。
 
-### Agent Harness 的设计与评测
+### [Agent Harness 的设计与评测](https://tyrant-yun.github.io/zh/notes/agent-harness/)
 
 工具调用成功后，界面仍有可能显示上一次的分析结果。为此，[展示接口](https://github.com/tyRant-yun/AskSolver/blob/15713cc4c1171ed819dbb411adf079a63bcee3ba/docs/design/agent-harness-contract-v1.md)要求应用在渲染完成后回传实际显示的结果 ID。只有它与本次请求一致，才算展示成功。
 
 数值评测采用[独立的 Python 程序](https://github.com/tyRant-yun/AskSolver/blob/15713cc4c1171ed819dbb411adf079a63bcee3ba/docs/research/agent-harness-independent-gate.md)生成预期值。程序不依赖产品或求解器代码，减少了测试和实现重复同一计算错误的风险。
 
-### 请求优化与测试基础设施
+### [请求优化与测试基础设施](https://tyrant-yun.github.io/zh/notes/request-size/)
 
 针对常见的只读查询，Agent 按任务选择工具说明，省去重复的上下文。在[三组本地模拟实验](https://github.com/tyRant-yun/AskSolver/blob/15713cc4c1171ed819dbb411adf079a63bcee3ba/docs/agent-wire-optimization.md)中，模型调用次数和底层数据读取次数保持不变，请求体总字节数减少了 **24.7% 至 33.1%**。实验未测量线上推理延迟和费用。
 
